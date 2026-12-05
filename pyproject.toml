@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "ai-risk-manager"
 version = "0.1.0"
 description = "Local-first AI system risk decision support"
