@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+.env
+*.db
+generated_reports/
+*.egg-info/
+.coverage
+coverage.xml
+*.log
+.DS_Store
+Thumbs.db
