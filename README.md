@@ -4,6 +4,7 @@ A local web application for recording AI systems, assessing risks, tracking evid
 
 When an assessment is submitted, the app now saves the answers, score, formula version, component list, and linked evidence review state as a JSON snapshot with a SHA-256 checksum. Replay checks that checksum and compares saved versions. It attributes the inherent-score difference between answer changes and evidence-status changes using a two-factor Shapley calculation (the average of both change orders). This is a mathematical explanation of the app's scoring formula, not proof that those changes caused real-world harm.
 * LIVE DEMO-https://airiskmanager18.vercel.app/
+* DEMO LOGIN DETAILS: email:demo11@gmail.com, password:demodemo1118
 ## Project scope and resume wording
 
 This is a portfolio prototype for AI risk governance workflows. Its scoring is deterministic and rule-based; it does not call a large language model, certify compliance, or independently establish that a system is safe or harmful. The demo database contains synthetic records and is labeled in the interface. Use real organizational information only in a separately configured database, with authorization from the data owner.
