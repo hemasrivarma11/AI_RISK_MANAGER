@@ -84,9 +84,18 @@ def seed_demo():
     from app.scoring import calculate
 
     expected = "sqlite:///./ai_risk_manager_demo.db"
-    if settings.database_url != expected:
+    from sqlalchemy.engine import make_url
+
+    parsed_url = make_url(settings.database_url)
+    postgres_demo = (
+        settings.demo_mode
+        and parsed_url.get_backend_name() == "postgresql"
+        and parsed_url.database == "ai_risk_manager_demo"
+    )
+    if settings.database_url != expected and not postgres_demo:
         print(
-            "Refusing to seed: set DATABASE_URL=sqlite:///./ai_risk_manager_demo.db first. "
+            "Refusing to seed: use the dedicated SQLite demo database or explicitly enable "
+            "DEMO_MODE for a PostgreSQL database named ai_risk_manager_demo. "
             "The demo seed must never target the organization database.",
             file=sys.stderr,
         )

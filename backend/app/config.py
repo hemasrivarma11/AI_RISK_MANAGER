@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     )
     app_name: str = "AI Risk Manager"
     app_env: str = "development"
+    demo_mode: bool = False
     secret_key: str = ""
     database_url: str = "sqlite:///./ai_risk_manager.db"
     frontend_origin: str = "http://localhost:5173"

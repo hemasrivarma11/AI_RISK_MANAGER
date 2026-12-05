@@ -282,7 +282,8 @@ def health():
     return {
         "status": "ok",
         "app": settings.app_name,
-        "demo_mode": settings.database_url == "sqlite:///./ai_risk_manager_demo.db",
+        "demo_mode": settings.demo_mode
+        or settings.database_url == "sqlite:///./ai_risk_manager_demo.db",
     }
 
 

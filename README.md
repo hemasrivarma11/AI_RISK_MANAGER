@@ -60,6 +60,30 @@ These describe implemented software behavior. They should not be presented as va
 - Evidence references and review states are recorded by the app; reviewers must inspect source material and decide whether evidence is valid and mitigations are adequate.
 - The included synthetic demo records are for demonstrating the interface only and must not be represented as measured organizational results.
 
+## Deploy to Vercel (demo deployment)
+
+The repository includes a Vercel FastAPI entry point and builds the React frontend into the same app. Vercel Functions do not provide a persistent writable project filesystem, so do not use SQLite for a hosted deployment. Use PostgreSQL for the hosted database. The following setup uses a dedicated database called `ai_risk_manager_demo` so the synthetic seed command cannot target a general organization database.
+
+1. In Vercel, import this GitHub repository as a project with the repository root as the project root. The build command and Python function files are configured in `vercel.json`.
+2. In the Vercel Marketplace, provision a Neon PostgreSQL database on a plan you choose and connect it to the project. Review the provider's current pricing before provisioning.
+3. In Neon, create a dedicated database named `ai_risk_manager_demo`, then copy its PostgreSQL connection string. Keep the connection string private.
+4. From a local PowerShell window in the project, activate the virtual environment, install the updated backend dependencies, then migrate and seed only the dedicated demo database:
+
+   ```powershell
+   Set-Location "C:\path\to\AI_RISK_MANAGER\backend"
+   ..\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+   $env:DATABASE_URL = "<private connection string for ai_risk_manager_demo>"
+   $env:DEMO_MODE = "true"
+   ..\.venv\Scripts\python.exe -m app.migrate upgrade head
+   ..\.venv\Scripts\python.exe -m app.cli seed-demo
+   ```
+
+   Save the one-time demo password locally. The seed command checks both `DEMO_MODE=true` and the database name before it will seed PostgreSQL.
+5. In Vercel Project Settings → Environment Variables, set `DATABASE_URL` to that same private connection string, `DEMO_MODE` to `true`, `APP_ENV` to `production`, and `COOKIE_SECURE` to `true`. Apply them to Production and Preview only if you intend to expose the synthetic demo in both.
+6. Redeploy from `main`. Open the deployment URL, confirm the **SYNTHETIC DEMO DATA** banner, sign in with the local demo credentials, and verify `/api/v1/health` reports `demo_mode: true`.
+
+Do not paste the database URL or demo password into GitHub, chat, screenshots, or the repository. For an organization deployment, use a separate PostgreSQL database, leave `DEMO_MODE=false`, and initialize a real administrator account instead of seeding demo records. This prototype still requires a security review before handling real organizational information.
+
 ## Technology stack
 
 - **Python 3.11+ and FastAPI** run the backend API.
